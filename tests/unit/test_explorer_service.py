@@ -15,22 +15,18 @@ def test_selection_navigation_and_updates():
     assert svc.total_steps() == 4
     assert svc.is_at_last_step() is False
 
-    # Prev clamped at 0
     assert svc.prev_step().step_number == 1
     assert svc.next_step().step_number == 2
     assert svc.set_step(3).step_number == 4
     assert svc.is_at_last_step() is True
-    # Next clamped at last step
     assert svc.next_step().step_number == 4
     assert svc.prev_step().step_number == 3
     assert svc.reset_steps().step_number == 1
 
-    # Update base points rebuilds coordinates while keeping proof selected
     detail = svc.update_base_points(Point2D(-2.0, 0.0), Point2D(2.0, 0.0))
     assert detail.node.node_id == "I.1"
     assert svc.base_points == (Point2D(-2.0, 0.0), Point2D(2.0, 0.0))
 
-    # Select deeper proof (I.46) and inspect dependency hierarchy
     sq = svc.select_proof("I.46")
     assert "I.11" in sq.prerequisites
     assert "P1" in sq.ancestors

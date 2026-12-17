@@ -26,20 +26,16 @@ def test_all_catalog_constructions_build_and_verify_exact_geometry():
         assert len(steps) >= 2
         assert steps[0].step_number == 1
 
-    # Verify I.1 produces an exact equilateral triangle
     i1_pts = {p.label: p.point for p in build_construction_steps("I.1", a, b)[-1].points}
     assert math.isclose(i1_pts["A"].distance_to(i1_pts["C"]), dist_ab, rel_tol=1e-7)
     assert math.isclose(i1_pts["B"].distance_to(i1_pts["C"]), dist_ab, rel_tol=1e-7)
 
-    # Verify I.2 copies exact length |AB| to segment PL
     i2_pts = {p.label: p.point for p in build_construction_steps("I.2", a, b)[-1].points}
     assert math.isclose(i2_pts["P"].distance_to(i2_pts["L"]), dist_ab, rel_tol=1e-7)
 
-    # Verify I.10 locates the exact midpoint M
     i10_pts = {p.label: p.point for p in build_construction_steps("I.10", a, b)[-1].points}
     assert i10_pts["M"] == a.midpoint(b)
 
-    # Verify I.46 builds a true square ABCD with equal sides and equal diagonals
     i46_pts = {p.label: p.point for p in build_construction_steps("I.46", a, b)[-1].points}
     assert math.isclose(i46_pts["A"].distance_to(i46_pts["D"]), dist_ab, rel_tol=1e-7)
     assert math.isclose(i46_pts["B"].distance_to(i46_pts["C"]), dist_ab, rel_tol=1e-7)

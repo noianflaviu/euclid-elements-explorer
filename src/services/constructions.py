@@ -205,7 +205,6 @@ def _build_i12(a: Point2D, b: Point2D) -> List[ConstructionStep]:
 def _build_i46(a: Point2D, b: Point2D) -> List[ConstructionStep]:
     d, ux, uy, nx, ny = _basis(a, b)
     c_ab = Circle2D.from_center_and_point(a, b)
-    # Build perpendicular at A via symmetric points along line AB
     p_left = a.translate(-0.5 * d * ux, -0.5 * d * uy)
     p_right = a.translate(0.5 * d * ux, 0.5 * d * uy)
     cl, cr = Circle2D.from_center_and_point(p_left, p_right), Circle2D.from_center_and_point(p_right, p_left)
